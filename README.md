@@ -47,6 +47,7 @@ Chat history is maintained per selected student in the current browser session. 
 - Review low-progress or inactive learners in **Engagement**.
 - Open **Certificates** to see eligibility and follow the course provider link to check actual certificate availability.
 - Open **Team** for project profile cards and **Settings** to adjust follow-up thresholds or download the student CSV.
+- Switch between Light, Dark, and Rainbow appearances with the theme selector at the top of the sidebar. The selection remains active for the current session.
 
 ## Data and assumptions
 
