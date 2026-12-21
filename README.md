@@ -21,6 +21,24 @@ A beginner-friendly Streamlit dashboard for course registration, manually tracke
 4. Start the dashboard with `streamlit run app.py`.
 5. Open the local URL shown in the terminal, usually `http://localhost:8501`.
 
+## Optional Gemini answers
+
+The Learning Assistant works without an API key using local, question-aware study guidance. To enable Gemini, install the optional SDK with `python -m pip install google-genai`, then set `GEMINI_API_KEY` in the terminal before starting Streamlit.
+
+macOS/Linux:
+```bash
+export GEMINI_API_KEY="your-api-key"
+streamlit run app.py
+```
+
+PowerShell:
+```powershell
+$env:GEMINI_API_KEY = "your-api-key"
+streamlit run app.py
+```
+
+Chat history is maintained per selected student in the current browser session. If Gemini is unavailable, the app uses its local study coach.
+
 ## Demo flow
 
 - Open **Dashboard** to see the sample students and summary cards.
@@ -28,14 +46,15 @@ A beginner-friendly Streamlit dashboard for course registration, manually tracke
 - In **Analytics**, select a learner and save a progress percentage. Saving 100% marks the course completed.
 - Review low-progress or inactive learners in **Engagement**.
 - Open **Certificates** to see eligibility and follow the course provider link to check actual certificate availability.
+- Open **Team** for project profile cards and **Settings** to adjust follow-up thresholds or download the student CSV.
 
 ## Data and assumptions
 
-Progress and last activity are entered manually. A learner is suggested for follow-up when progress is below 30% or the recorded activity is over 14 days old. “Eligible” means the entered progress is 100%; the course provider decides and issues real certificates. Course links are public learning resources. There is no Skill for All integration and no Gemini API is configured.
+Progress and last activity are entered manually. The default follow-up threshold is 30%, and Settings lets you change it. “Eligible” means the entered progress is 100%; the course provider decides and issues real certificates. Course links are public learning resources. There is no Skill for All integration.
 
 ## Sample output
 
-With the included CSV, the dashboard shows 4 registered learners, 3 active learners, 1 completed course, and 1 learner at 100% progress. Engagement highlights learners below 30% or inactive for more than 14 days.
+With the included sample CSV, the dashboard displays its current student count, active learners, completed courses, and average progress. Engagement highlights learners below the selected progress threshold or inactive for more than 14 days.
 
 ## Manual test cases
 
